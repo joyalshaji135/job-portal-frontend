@@ -1,4 +1,4 @@
-import { Grid, Typography, Box, Button, Container, Hidden, useTheme, useMediaQuery } from "@material-ui/core";
+import { Grid, Typography, Box, Button, Container, useTheme, useMediaQuery } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import { useState, useEffect } from "react";
 
@@ -552,7 +552,6 @@ const Welcome = (props) => {
 
 export const ErrorPage = (props) => {
   const classes = useStyles();
-  const theme = useTheme();
 
   return (
     <Box className={classes.welcomeContainer}>

@@ -3,7 +3,6 @@ import {
   Button,
   Grid,
   Typography,
-  Modal,
   Paper,
   makeStyles,
   TextField,
@@ -106,7 +105,6 @@ const MultifieldInput = (props) => {
 const Profile = (props) => {
   const classes = useStyles();
   const setPopup = useContext(SetPopupContext);
-  const [userData, setUserData] = useState();
   const [open, setOpen] = useState(false);
 
   const [profileDetails, setProfileDetails] = useState({
@@ -166,13 +164,7 @@ const Profile = (props) => {
       });
   };
 
-  const handleClose = () => {
-    setOpen(false);
-  };
 
-  const editDetails = () => {
-    setOpen(true);
-  };
 
   const handleUpdate = () => {
     console.log(education);

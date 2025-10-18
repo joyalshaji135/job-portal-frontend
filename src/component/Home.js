@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect, useContext, useCallback } from "react";
 import {
   Button,
   Chip,
@@ -12,13 +12,10 @@ import {
   Modal,
   Slider,
   FormControlLabel,
-  FormGroup,
   MenuItem,
   Checkbox,
 } from "@material-ui/core";
 import Rating from "@material-ui/lab/Rating";
-import Pagination from "@material-ui/lab/Pagination";
-import axios from "axios";
 import SearchIcon from "@material-ui/icons/Search";
 import FilterListIcon from "@material-ui/icons/FilterList";
 import ArrowUpwardIcon from "@material-ui/icons/ArrowUpward";
@@ -28,6 +25,7 @@ import { SetPopupContext } from "../App";
 
 import apiList from "../lib/apiList";
 import { userType } from "../lib/isAuth";
+import axios from "axios";
 
 const useStyles = makeStyles((theme) => ({
   body: {
@@ -161,7 +159,7 @@ const JobTile = (props) => {
             onChange={(event) => {
               if (
                 event.target.value.split(" ").filter(function (n) {
-                  return n != "";
+                  return n !== "";
                 }).length <= 250
               ) {
                 setSop(event.target.value);
@@ -354,7 +352,7 @@ const FilterPopup = (props) => {
                   />
                 </Grid>
                 <Grid item>
-                  <label for="salary">
+                  <label htmlFor="salary">
                     <Typography>Salary</Typography>
                   </label>
                 </Grid>
@@ -410,7 +408,7 @@ const FilterPopup = (props) => {
                   />
                 </Grid>
                 <Grid item>
-                  <label for="duration">
+                  <label htmlFor="duration">
                     <Typography>Duration</Typography>
                   </label>
                 </Grid>
@@ -466,7 +464,7 @@ const FilterPopup = (props) => {
                   />
                 </Grid>
                 <Grid item>
-                  <label for="rating">
+                  <label htmlFor="rating">
                     <Typography>Rating</Typography>
                   </label>
                 </Grid>
@@ -542,11 +540,8 @@ const Home = (props) => {
   });
 
   const setPopup = useContext(SetPopupContext);
-  useEffect(() => {
-    getData();
-  }, []);
 
-  const getData = () => {
+  const getData = useCallback(() => {
     let searchParams = [];
     if (searchOptions.query !== "") {
       searchParams = [...searchParams, `q=${searchOptions.query}`];
@@ -560,24 +555,24 @@ const Home = (props) => {
     if (searchOptions.jobType.wfh) {
       searchParams = [...searchParams, `jobType=Work%20From%20Home`];
     }
-    if (searchOptions.salary[0] != 0) {
+    if (searchOptions.salary[0] !== 0) {
       searchParams = [
         ...searchParams,
         `salaryMin=${searchOptions.salary[0] * 1000}`,
       ];
     }
-    if (searchOptions.salary[1] != 100) {
+    if (searchOptions.salary[1] !== 100) {
       searchParams = [
         ...searchParams,
         `salaryMax=${searchOptions.salary[1] * 1000}`,
       ];
     }
-    if (searchOptions.duration != "0") {
+    if (searchOptions.duration !== "0") {
       searchParams = [...searchParams, `duration=${searchOptions.duration}`];
     }
 
-    let asc = [],
-      desc = [];
+    let asc = [];
+    let desc = [];
 
     Object.keys(searchOptions.sort).forEach((obj) => {
       const item = searchOptions.sort[obj];
@@ -621,7 +616,11 @@ const Home = (props) => {
           message: "Error",
         });
       });
-  };
+  }, [searchOptions, setPopup]);
+
+  useEffect(() => {
+    getData();
+  }, [getData]);
 
   return (
     <>
