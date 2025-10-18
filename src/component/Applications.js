@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect, useContext, useCallback } from "react";
 import {
   Button,
   Chip,
@@ -216,11 +216,7 @@ const Applications = (props) => {
   const setPopup = useContext(SetPopupContext);
   const [applications, setApplications] = useState([]);
 
-  useEffect(() => {
-    getData();
-  }, []);
-
-  const getData = () => {
+  const getData = useCallback(() => {
     axios
       .get(apiList.applications, {
         headers: {
@@ -240,7 +236,11 @@ const Applications = (props) => {
           message: "Error",
         });
       });
-  };
+  }, [setPopup]);
+
+  useEffect(() => {
+    getData();
+  }, [getData]);
 
   return (
     <Grid

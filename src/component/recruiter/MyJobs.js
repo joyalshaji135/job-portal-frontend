@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect, useContext, useCallback } from "react";
 import {
   Button,
   Chip,
@@ -519,7 +519,7 @@ const FilterPopup = (props) => {
                   />
                 </Grid>
                 <Grid item>
-                  <label for="salary">
+                  <label htmlFor="salary">
                     <Typography>Salary</Typography>
                   </label>
                 </Grid>
@@ -575,7 +575,7 @@ const FilterPopup = (props) => {
                   />
                 </Grid>
                 <Grid item>
-                  <label for="duration">
+                  <label htmlFor="duration">
                     <Typography>Duration</Typography>
                   </label>
                 </Grid>
@@ -631,7 +631,7 @@ const FilterPopup = (props) => {
                   />
                 </Grid>
                 <Grid item>
-                  <label for="rating">
+                  <label htmlFor="rating">
                     <Typography>Rating</Typography>
                   </label>
                 </Grid>
@@ -707,11 +707,8 @@ const MyJobs = (props) => {
   });
 
   const setPopup = useContext(SetPopupContext);
-  useEffect(() => {
-    getData();
-  }, []);
 
-  const getData = () => {
+  const getData = useCallback(() => {
     let searchParams = [`myjobs=1`];
     if (searchOptions.query !== "") {
       searchParams = [...searchParams, `q=${searchOptions.query}`];
@@ -725,24 +722,24 @@ const MyJobs = (props) => {
     if (searchOptions.jobType.wfh) {
       searchParams = [...searchParams, `jobType=Work%20From%20Home`];
     }
-    if (searchOptions.salary[0] != 0) {
+    if (searchOptions.salary[0] !== 0) {
       searchParams = [
         ...searchParams,
         `salaryMin=${searchOptions.salary[0] * 1000}`,
       ];
     }
-    if (searchOptions.salary[1] != 100) {
+    if (searchOptions.salary[1] !== 100) {
       searchParams = [
         ...searchParams,
         `salaryMax=${searchOptions.salary[1] * 1000}`,
       ];
     }
-    if (searchOptions.duration != "0") {
+    if (searchOptions.duration !== "0") {
       searchParams = [...searchParams, `duration=${searchOptions.duration}`];
     }
 
-    let asc = [],
-      desc = [];
+    let asc = [];
+    let desc = [];
 
     Object.keys(searchOptions.sort).forEach((obj) => {
       const item = searchOptions.sort[obj];
@@ -781,7 +778,11 @@ const MyJobs = (props) => {
           message: "Error",
         });
       });
-  };
+  }, [searchOptions, setPopup]);
+
+  useEffect(() => {
+    getData();
+  }, [getData]);
 
   return (
     <>

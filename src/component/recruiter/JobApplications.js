@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect, useContext, useCallback } from "react";
 import {
   Button,
   Chip,
@@ -172,7 +172,7 @@ const FilterPopup = (props) => {
                   />
                 </Grid>
                 <Grid item>
-                  <label for="name">
+                  <label htmlFor="name">
                     <Typography>Name</Typography>
                   </label>
                 </Grid>
@@ -228,7 +228,7 @@ const FilterPopup = (props) => {
                   />
                 </Grid>
                 <Grid item>
-                  <label for="dateOfApplication">
+                  <label htmlFor="dateOfApplication">
                     <Typography>Date of Application</Typography>
                   </label>
                 </Grid>
@@ -284,7 +284,7 @@ const FilterPopup = (props) => {
                   />
                 </Grid>
                 <Grid item>
-                  <label for="rating">
+                  <label htmlFor="rating">
                     <Typography>Rating</Typography>
                   </label>
                 </Grid>
@@ -658,11 +658,7 @@ const JobApplications = (props) => {
     },
   });
 
-  useEffect(() => {
-    getData();
-  }, []);
-
-  const getData = () => {
+  const getData = useCallback(() => {
     let searchParams = [];
 
     if (searchOptions.status.rejected) {
@@ -718,7 +714,11 @@ const JobApplications = (props) => {
           message: err.response.data.message,
         });
       });
-  };
+  }, [jobId, searchOptions.status, searchOptions.sort, setPopup]);
+
+  useEffect(() => {
+    getData();
+  }, [getData]);
 
   return (
     <>

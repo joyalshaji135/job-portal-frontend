@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect, useContext, useCallback } from "react";
 import {
   Button,
   Chip,
@@ -170,7 +170,7 @@ const FilterPopup = (props) => {
                   />
                 </Grid>
                 <Grid item>
-                  <label for="name">
+                  <label htmlFor="name">
                     <Typography>Name</Typography>
                   </label>
                 </Grid>
@@ -226,7 +226,7 @@ const FilterPopup = (props) => {
                   />
                 </Grid>
                 <Grid item>
-                  <label for="jobTitle">
+                  <label htmlFor="jobTitle">
                     <Typography>Job Title</Typography>
                   </label>
                 </Grid>
@@ -282,7 +282,7 @@ const FilterPopup = (props) => {
                   />
                 </Grid>
                 <Grid item>
-                  <label for="dateOfJoining">
+                  <label htmlFor="dateOfJoining">
                     <Typography>Date of Joining</Typography>
                   </label>
                 </Grid>
@@ -338,7 +338,7 @@ const FilterPopup = (props) => {
                   />
                 </Grid>
                 <Grid item>
-                  <label for="rating">
+                  <label htmlFor="rating">
                     <Typography>Rating</Typography>
                   </label>
                 </Grid>
@@ -438,16 +438,6 @@ const ApplicationTile = (props) => {
 
   const handleCloseEndJob = () => {
     setOpenEndJob(false);
-  };
-
-  const colorSet = {
-    applied: "#3454D1",
-    shortlisted: "#DC851F",
-    accepted: "#09BC8A",
-    rejected: "#D1345B",
-    deleted: "#B49A67",
-    cancelled: "#FF8484",
-    finished: "#4EA5D9",
   };
 
   const getResume = () => {
@@ -705,11 +695,7 @@ const AcceptedApplicants = (props) => {
     },
   });
 
-  useEffect(() => {
-    getData();
-  }, []);
-
-  const getData = () => {
+  const getData = useCallback(() => {
     let searchParams = [];
     searchParams = [...searchParams, `status=accepted`];
 
@@ -757,7 +743,11 @@ const AcceptedApplicants = (props) => {
           message: err.response.data.message,
         });
       });
-  };
+  }, [searchOptions.sort, setPopup]);
+
+  useEffect(() => {
+    getData();
+  }, [getData]);
 
   return (
     <>

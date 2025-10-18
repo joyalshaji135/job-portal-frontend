@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState, useCallback } from "react";
 import {
   Button,
   Grid,
@@ -105,7 +105,6 @@ const MultifieldInput = (props) => {
 const Profile = (props) => {
   const classes = useStyles();
   const setPopup = useContext(SetPopupContext);
-  const [open, setOpen] = useState(false);
 
   const [profileDetails, setProfileDetails] = useState({
     name: "",
@@ -130,11 +129,7 @@ const Profile = (props) => {
     });
   };
 
-  useEffect(() => {
-    getData();
-  }, []);
-
-  const getData = () => {
+  const getData = useCallback(() => {
     axios
       .get(apiList.user, {
         headers: {
@@ -162,9 +157,11 @@ const Profile = (props) => {
           message: "Error",
         });
       });
-  };
+  }, [setPopup]);
 
-
+  useEffect(() => {
+    getData();
+  }, [getData]);
 
   const handleUpdate = () => {
     console.log(education);
@@ -203,7 +200,6 @@ const Profile = (props) => {
         });
         console.log(err.response);
       });
-    setOpen(false);
   };
 
   return (
@@ -300,9 +296,6 @@ const Profile = (props) => {
           </Paper>
         </Grid>
       </Grid>
-      {/* <Modal open={open} onClose={handleClose} className={classes.popupDialog}> */}
-
-      {/* </Modal> */}
     </>
   );
 };
