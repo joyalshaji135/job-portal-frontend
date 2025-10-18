@@ -1,6 +1,6 @@
 // export const server = "http://localhost:4444";
 
-export const server = process.env.REACT_APP_BASE_URL || "http://localhost:8080";
+export const server = process.env.REACT_APP_BASE_URL || "https://job-portal-backend-zjvz.onrender.com";
 
 const apiList = {
   login: `${server}/auth/login`,
